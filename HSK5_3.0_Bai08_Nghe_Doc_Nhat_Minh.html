@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HSK 5 3.0 · Bài 8 · Tiếng Trung Nhật Minh</title>
+<style>
+:root{font-family:system-ui,"Microsoft YaHei","Noto Sans CJK SC",sans-serif;color:#172632;background:#f2f5f5;line-height:1.55;--teal:#006457;--line:#d5e2df}
+*{box-sizing:border-box}body{margin:0}main,.bar-inner{width:min(960px,100% - 28px);margin:auto}
+header{background:#123a38;color:white;padding:30px 0 25px}h1{margin:4px 0;font-size:clamp(1.65rem,5vw,2.65rem);line-height:1.2}header p{margin:8px 0 0}small{color:#4c625d}header small{color:#c5e5dd}.bar{position:sticky;top:0;background:white;border-bottom:1px solid var(--line);z-index:2}.bar-inner,.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.bar-inner{padding:10px 0;justify-content:space-between}
+button,select,input{font:inherit}button{border:1px solid var(--line);padding:8px 13px;border-radius:8px;background:white;color:#123a38;cursor:pointer;font-weight:650}button[aria-selected=true],.primary{background:var(--teal);color:white;border-color:var(--teal)}button:disabled{opacity:.55;cursor:default}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #267bb8;outline-offset:3px}
+.card,.group{background:white;border:1px solid var(--line);border-radius:14px;margin:16px 0;padding:clamp(13px,3vw,24px)}h2,h3,p{margin:0 0 10px}h2{margin-top:19px}h3[lang=zh-CN]{font-size:1.2rem}.cn,[lang=zh-CN]{font-family:"Microsoft YaHei","Noto Sans CJK SC","PingFang SC",sans-serif}.passage{font-size:1.1rem;white-space:pre-wrap;background:#f1f7f5;padding:14px;border-radius:8px;margin-bottom:12px}fieldset{border:0;padding:0;min-width:0;margin:12px 0 0}legend{width:100%;font-size:1.08rem;font-weight:650;margin-bottom:7px}.choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.option{cursor:pointer;border:1px solid var(--line);padding:8px;border-radius:8px;display:flex;gap:8px;align-items:baseline}.option:has(:checked){background:#ddf3eb;border-color:#519586}.option.correct,select.correct{background:#d9f6e5;border-color:#3a9267}.option.wrong,select.wrong{background:#fbe3df;border-color:#a84946}.active{outline:3px solid #399d8a;scroll-margin-top:90px}input[type=text]{padding:7px 10px;border:1px solid #78938c;border-radius:8px;max-width:100%;width:280px}.answer{font-size:.92rem;color:#5d3128;margin:6px 0}.orderbox{display:flex;flex-wrap:wrap;gap:8px}.orderbox select{padding:6px}.player{border-left:5px solid var(--teal)}.result{background:#e4f4ed}.result:focus{outline:2px solid #519586}footer{padding:4px 0 26px;color:#405951}a{color:var(--teal)}[hidden]{display:none!important}
+@media(max-width:540px){.choices{grid-template-columns:1fr}.bar-inner{font-size:.9rem}.bar-inner button{padding:6px 10px}}
+@media print{header{background:white;color:black}.bar,.player,footer,#reset,.actions{display:none!important}section[hidden]{display:block!important}.group{break-inside:avoid;border:0;padding:0;margin:12px 0}.card{border:0;padding:0}}
+</style>
+</head>
+<body>
+<header><main><small>TIẾNG TRUNG NHẬT MINH · ĐỀ THI THỬ</small><h1>HSK 5 3.0 · Bài 8</h1><p lang="zh-CN">“朝三暮四”的古今义</p><p>35 câu Nghe · 35 câu Đọc · Thang điểm 100</p></main></header>
+<div class="bar"><div class="bar-inner">
+<nav aria-label="Phần thi"><button id="show-listen" aria-selected="true" role="tab" aria-controls="listen">Nghe</button> <button id="show-read" aria-selected="false" role="tab" aria-controls="read">Đọc</button></nav>
+<div class="row"><strong id="progress">0 / 70</strong><span id="clock" aria-label="Thời gian đã làm">00:00</span><button class="primary" id="submit">Nộp bài</button></div>
+</div></div>
+<main>
+<div class="card"><label for="student">Họ và tên</label> <input id="student" type="text" autocomplete="name" placeholder="Nhập tên học viên"><p style="margin:9px 0 0"><small>Thời gian gợi ý: Nghe 25 phút, Đọc 35 phút. Đồng hồ chạy khi phát bài nghe hoặc chọn đáp án đầu tiên.</small></p></div>
+<div id="result" class="card result" tabindex="-1" hidden></div>
+<section id="listen" role="tabpanel" aria-labelledby="show-listen">
+<h2 lang="zh-CN">一、听力</h2>
+<div class="card player">
+<p>Phần nghe đọc mỗi đoạn và câu hỏi một lần bằng giọng tiếng Trung có sẵn trên thiết bị. Hãy thử giọng trước khi bắt đầu. Nếu thiếu giọng, hãy cài giọng tiếng Trung phổ thông (zh-CN) trong cài đặt của thiết bị rồi mở lại file.</p>
+<div class="row actions"><button id="test">Thử giọng</button><button id="play" class="primary">Phát bài nghe</button><button id="pause" disabled>Tạm dừng</button></div>
+<p id="audio-status" aria-live="polite" style="margin:8px 0 0">Bài nghe bắt đầu từ câu 1.</p>
+</div>
+<div id="listen-content"></div>
+</section>
+<section id="read" role="tabpanel" aria-labelledby="show-read" hidden>
+<h2 lang="zh-CN">二、阅读</h2><div id="read-content"></div>
+</section>
+<footer><button id="reset">Làm bài mới</button> <button id="print">In đề</button> <small>Đề luyện tập theo Bài 8 · Tiếng Trung Nhật Minh</small></footer>
+</main>
+<script>
+'use strict';
+const groups=[{"section": "listen", "body": ["男：这两个套餐看起来不一样。", "女：其实菜和饭的分量都一样，只是一个先上汤，一个最后上汤。", "男：那我就选便宜一点的吧。"], "qs": [[1, "两个套餐有什么区别？", ["只有一个套餐有汤", "用的食材不同", "饭的分量不同", "上汤的顺序不同"]]], "order": false}, {"section": "listen", "body": ["女：小区群里说以后不能养宠物了，是真的吗？", "男：我看过通知，只是限制每户饲养的数量，已经养了一只的住户不用担心。", "女：原来如此。"], "qs": [[2, "通知的内容是什么？", ["限制宠物数量", "禁止宠物外出", "所有宠物都要送走", "取消登记手续"]]], "order": false}, {"section": "listen", "body": ["男：你今天买了这么多蔬菜，能吃完吗？", "女：我准备分成几份，和隔壁的两户人家一起买，这样既能省钱，又不会浪费。", "男：这个办法倒不错。"], "qs": [[3, "女的为什么买这么多菜？", ["打算带去学校", "明天要请客", "准备和邻居分着用", "商店只卖大包装"]]], "order": false}, {"section": "listen", "body": ["女：小周怎么在门口走来走去？", "男：他把演讲稿落在家里了，正在想怎么向老师解释。", "女：要不我把我保存的那份发给他吧。"], "qs": [[4, "女的打算怎么帮小周？", ["替他上台演讲", "帮他打车回家", "发给他一份稿子", "请老师取消活动"]]], "order": false}, {"section": "listen", "body": ["男：这台冰箱外表看起来很普通。", "女：样子倒一般，不过它比旧冰箱省电，价钱也合适。", "男：这样的话，我愿意再了解一下。"], "qs": [[5, "女的怎样评价这台冰箱？", ["比较省电", "价格太高", "外观特别漂亮", "比旧冰箱更费电"]]], "order": false}, {"section": "listen", "body": ["女：今天的活动改到星期天，明天又说改回星期六，你觉得大家能安排好吗？", "男：这么朝三暮四，大家连车票都不敢买了。", "女：我去请负责人尽快确定时间。"], "qs": [[6, "男的对活动安排有什么看法？", ["星期天一定更好", "时间变动太多", "负责人发错了车票", "票价涨得太快"]]], "order": false}, {"section": "listen", "body": ["男：小猫一看到我拿钥匙就跑到门边，真奇怪。", "女：你每天拿钥匙后都去开门取快递，它待久了就知道接下来会发生什么。", "男：看来它很会观察。"], "qs": [[7, "小猫为什么会跑到门边？", ["它熟悉男的平时的行为", "它听到外面有人叫", "它害怕快递员", "它想玩钥匙"]]], "order": false}, {"section": "listen", "body": ["女：我把词汇卡上的四个字换了顺序，读起来倒挺好听。", "男：玩一玩可以，可很多成语的结构是固定的，正式写作时得用原来的说法。", "女：那我先查词典。"], "qs": [[8, "男的提醒女的注意什么？", ["写作只能用四字成语", "词典里的成语都很古老", "词汇卡不能带进教室", "成语的结构通常不能随意改动"]]], "order": false}, {"section": "listen", "body": ["男：你朋友的比赛输了，你打算对他说什么？", "女：我先听他说，等他心情平静下来，再和他聊下一场怎么准备。", "男：这样安慰他应该更合适。"], "qs": [[9, "女的打算先做什么？", ["劝朋友去看别人的比赛", "让朋友停止比赛", "听朋友说一说", "替朋友写计划"]]], "order": false}, {"section": "listen", "body": ["女：我们这个月的家庭消费比计划高，怎么调整？", "男：房租和水电暂时没法变，倒可以少点几次外卖。", "女：好，我明天开始多在家做饭。"], "qs": [[10, "两人打算从哪方面节省开支？", ["暂时不交水电费", "少买做饭的食材", "减少点外卖的次数", "换到更小的房子"]]], "order": false}, {"section": "listen", "body": ["女：这家店写着上午订三盒送一盒，下午订四盒送两盒，我想等下午再买。", "男：先看看价格吧。上午每盒二十元，下午每盒二十五元。两种都要想清楚是付多少钱、拿到几盒。", "女：对，我差点只看赠品的数量。", "男：要是只需要四盒，上午的方案就够了。"], "qs": [[11, "女的一开始主要关注什么？", ["每盒多重", "什么时间关门", "送几盒", "能不能送货"]], [12, "男的认为比较方案时应该怎么做？", ["同时看总支出和到手数量", "先按六盒的需求买", "只选单位价格最低的", "只比较哪种赠品好吃"]]], "order": false}, {"section": "listen", "body": ["男：动物园新来的志愿者说小猴子对他做了个表情，好像在讨食物。", "女：它刚吃过。你看，它同时往后退，还发出短促的叫声。把这些行为联系起来看，它更像是在害怕。", "男：那我们是不是先离远一点？", "女：对，让它适应环境，也别擅自喂养。"], "qs": [[13, "女的认为小猴子可能怎么了？", ["想离开动物园", "准备睡觉", "有些害怕", "肚子饿了"]], [14, "两人接下来应该怎么做？", ["马上给猴子食物", "把猴子带回家", "模仿猴子叫", "和猴子保持距离"]]], "order": false}, {"section": "listen", "body": ["女：你们把两场培训的时段对调了，新员工反而更愿意来。", "男：对，原来实践课在下班前，大家怕练一半就得走。现在上午做练习，下午听说明，他们的时间更充足。", "女：所以总课时没变，实际体验却变了。", "男：是啊，这和寓言里的猴子不完全一样。"], "qs": [[15, "培训作了什么调整？", ["对调了两场课的时段", "减少了实践课的课时", "取消了下午的活动", "换了培训地点"]], [16, "新员工为什么更愿意参加？", ["这次的老师讲得更慢", "上午有较充足的时间练习", "下午的说明课变成了选修", "培训结束后能拿奖励"]]], "order": false}, {"section": "listen", "body": ["男：我读到《朝三暮四》的故事，能不能说一个改变表达方式的人就是朝三暮四？", "女：得看语境。故事里老人换了喂食的安排，但每天还是七颗。现在说一个人朝三暮四，一般是在说他的主意变来变去。", "男：那我写“他一周换了三次计划，真是朝三暮四”，合适吗？", "女：如果你想批评他反复改主意，这么写就合适。"], "qs": [[17, "故事里什么没有改变？", ["猴子的情绪", "每天橡子的总数", "晚上的分量", "早上的分量"]], [18, "现在形容人“朝三暮四”，通常强调什么？", ["他很擅长计算", "他把同一件事说得更清楚", "他每天早起晚睡", "他的想法经常变动"]]], "order": false}, {"section": "listen", "body": ["女：小林想来我们组做志愿者，可她以前没和小孩子相处过。", "男：经验倒少，不过她观察细心。上次有个孩子没说话，她从孩子的表情里发现他在紧张。", "女：那就安排她先和老志愿者一起试一场吧。"], "qs": [[19, "两人决定怎么安排小林？", ["让她自己组织活动", "安排她只做登记工作", "请她先回学校学习", "先和有经验的志愿者搭档"]]], "order": false}, {"section": "listen", "body": ["一家餐厅发现午餐结束后，厨房经常剩下蔬菜，晚上却有客人点不到想吃的菜。老板原先每天早晚各准备一半，后来根据一周的销售记录，把三分之二的蔬菜留给晚餐。每天采购的总量没有改变，但剩菜少了，晚上客人的选择也多了。老板说，节省食物有时靠的是调整使用方式。"], "qs": [[20, "老板怎样调整了蔬菜的分配？", ["晚餐留得比以前多", "取消了晚餐的蔬菜", "早晚都准备得更少", "午餐留得比以前多"]], [21, "调整之后有什么变化？", ["午餐开始得更晚", "剩菜减少了", "客人必须提前订菜", "采购量明显增加"]]], "order": false}, {"section": "listen", "body": ["在一场课外活动中，老师请同学听两次广播。第一次说每周三次练习，每次二十分钟。第二次说每周两次练习，每次三十分钟。很多同学一听到“三十分钟”，就说第二个方案练得多。老师让他们把一周的总时间算出来。同学们这才发现，两种方案的总时间都是一小时。不过，如果一个人每次只有二十五分钟空闲，第一个方案对他来说就更合适。"], "qs": [[22, "同学们最初根据什么判断练习量？", ["一周的总时长", "体育场的距离", "一次练习的时长", "老师的语气"]], [23, "两种方案的周总时长是多少？", ["各六十分钟", "分别三十和四十分钟", "分别五十和六十分钟", "各四十分钟"]], [24, "老师谈到二十五分钟，是为了说明什么？", ["总量一样，仍要考虑实际安排", "可以取消每周的练习", "每次练习越久越好", "一小时必须连续练完"]]], "order": false}, {"section": "listen", "body": ["一位社区工作者发现，不少新住户第一次来登记宠物时都显得格外紧张。有的人甚至以为登记之后就得把宠物送走。过去，通知先写禁止事项，再在最后写登记方法。她把方法改到最前面，先说明登记是为了联系主人，再列出几项规定。规定没有减少，但来咨询的人明显少了，更多人能自己办完手续。"], "qs": [[25, "有些新住户为什么紧张？", ["忘了带登记通知", "担心宠物没有食物", "不知道小区有没有宠物医院", "误以为登记后不能继续养宠物"]], [26, "通知先写了什么？", ["宠物的数量限制", "处罚金额", "登记目的和办理方法", "老住户的意见"]], [27, "改写后发生了什么？", ["住户改在周末办理", "更多人能自行完成登记", "登记人数降为零", "规定变少了"]]], "order": false}, {"section": "listen", "body": ["在一个语言节目里，主持人请观众猜一个成语。他把四个字拆开，分别给出解释，却发现很多人还是猜错了。语言老师说，记成语时，知道单字的意思有帮助，但还得看它在句子里表达什么。有的成语还经历过意义变化。比如“朝三暮四”，今天拿来评价一个人时，重点常在他反复改主意，而不是在计算早晚各有多少。"], "qs": [[28, "主持人最初让观众怎么猜？", ["看一段完整的对话", "听每个字的解释", "查找成语的出处", "画出成语中的人物"]], [29, "老师建议学成语时关注什么？", ["说话人出生的年代", "每个字写了多少笔", "四个字的字数", "整个词在句子中的意思"]], [30, "这段话提到“朝三暮四”是为了说明什么？", ["古代成语今天已经消失", "成语的用法可能随时间变化", "成语不能用来评价人", "所以成语必须按数字记忆"]]], "order": false}, {"section": "listen", "body": ["老刘在阳台上种了几盆番茄。刚结出果实时，隔壁小孩每天来数，发现有一盆先结了四个，另一盆只结了三个，便认为第一盆更能结果。一个月后，两盆都结了十二个。老刘告诉孩子，总数一样也不能说明两盆完全一样，因为一盆结得早，另一盆能摘果子的时间更长。孩子把每次观察的日期记了下来，这才看清两盆植物各自的变化。"], "qs": [[31, "孩子为什么最初觉得第一盆更能结果？", ["它先结出的果实较多", "它结出的果实更大", "盆里的土更多", "老刘先给它浇水"]], [32, "一个月后，两盆番茄有什么共同点？", ["可以采摘的时间一样长", "果实都不能吃", "果实总数一样", "第一次结果的日期一样"]], [33, "孩子后来通过什么看清变化？", ["请邻居估计果实重量", "每天换一个花盆", "只数第一次的果实", "记录不同日期的观察结果"]]], "order": false}, {"section": "listen", "body": ["小许在工作中总是今天答应一个方案，明天又改成另一个，合作伙伴觉得很难信任他。后来，他决定每周固定一次讨论时间，允许成员在讨论中提出调整，但结束后要把理由和决定记下来，并坚持做到下次讨论再评估。过了一个月，修改并没有完全消失，大家却不再为临时变动而为难。"], "qs": [[34, "合作伙伴以前为什么难以信任小许？", ["他把讨论的时间安排在周末", "他从来不去开会", "他不让别人提出意见", "他经常改变已经答应的方案"]], [35, "后来团队怎样处理调整？", ["有新主意就立刻执行", "在约定时间讨论并记录理由", "让其他公司决定方案", "一律拒绝修改决定"]]], "order": false}, {"section": "fill", "body": "很多人把成语当作四个字的组合来记。可不少成语的（36）是固定的，随意换字可能会让人误解。学习时，先读一读成语所在的句子，再结合上下文，从（37）上理解它表达的意思。至于每个字的解释，可以作为（38），帮助我们记住成语的由来。", "qs": [[36, "", ["财产", "表情", "结构", "消费"]], [37, "", ["格外", "地方", "对方", "整体"]], [38, "", ["参考", "结果", "限制", "命令"]]], "order": false}, {"section": "fill", "body": "周末，社区组织居民一起给流浪动物准备食物。以前，大家把能找到的食物带来，数量常常过多。后来，志愿者先查清当天需要照顾多少只动物，再按实际情况（39）每人带来的分量。有人原以为这样会比较麻烦，做了一次却发现新方法（40）省事。一个月下来，大家不仅没有饿着动物，还（41）了不少食物。", "qs": [[39, "", ["欣赏", "安慰", "限制", "表演"]], [40, "", ["倒很", "从不", "仅仅", "向来不"]], [41, "", ["浪费", "赔偿", "耽误", "节省"]]], "order": false}, {"section": "fill", "body": "一家市场试着给两种促销方式做记录。一种是直接降价，另一种是买满一定数量后送赠品。有些顾客只看赠品，一看见“送”字，（42）自己占了便宜，回家才发现买的东西远超过实际需要。市场后来在牌子上写清原价、折后价和适用条件，让顾客能（43）考虑各种信息。如果只换一种说法，却没有让消费者看清条件，时间一长，人们（44）会失去对商家的信任。因此，这家市场要求摊主把促销条件写（45）。", "qs": [[42, "", ["便以为", "才承认", "并未发现", "从未考虑"]], [43, "", ["固定", "相处", "综合", "喂养"]], [44, "", ["反而", "从来不", "不再", "未曾"]], [45, "", ["热闹", "便宜", "完整", "调皮"]]], "order": false}, {"section": "order", "body": ["于是两人把每项花费和实际收到的东西都写在纸上，打算逐项比较。", "开学前，小周和室友到商场挑选日用品，看到了两张不同的促销广告。", "算完之后，他们才发现两种方案的实付金额一样，自己需要的商品数量也一样。", "室友指着其中一张说，赠品写在最显眼的位置，这家似乎更划算。", "他们最后选了离宿舍较近的一家，因为搬运这些日用品比较方便。"], "qs": [[46, "", []], [47, "", []], [48, "", []], [49, "", []], [50, "", []]], "order": true}, {"section": "order", "body": ["不过定下来后，他发现有几位顾客白天上班，直到晚上才方便取货。", "小梁刚接手社区团购时，打算把取货时间固定在下午两点。", "一个月后，临时改时间的消息少了，取货率也提高了。", "于是他在群里统计大家的作息，并根据结果增加了晚上一个取货时段。", "新时段公布后，小梁把两个时段都写进每周通知，提醒大家提前选择。"], "qs": [[51, "", []], [52, "", []], [53, "", []], [54, "", []], [55, "", []]], "order": true}, {"section": "read", "body": "在社区举办的旧书交换会上，组织者给每个参加者发七张可以换书的票。第一天，他们规定上午可用三张，下午可用四张。第二天，顺序反过来，上午可以用四张。总数虽然一样，来参加活动的人却不约而同地说第二天的安排更好。有人笑着说，这岂不是现代版的“朝三暮四”？\n\n组织者向几位居民了解情况，发现其中有不少父母下午要带孩子上兴趣课，根本没办法在活动现场待一整天。他们既不觉得每天能多换一本书，也没有算错，只是上午多用一张比较方便。组织者还发现，有些居民只有下午有空，对第一种安排倒更满意。\n\n下一次活动取消了上午和下午的限制，只保留每人七张票的规则。这样一来，总数容易管理，居民也可以根据自己的时间来安排。组织者后来写道：“比较两种方案，除了看一共有多少，还要看这些东西什么时候能用。”", "qs": [[56, "第二天上午每个人可以使用多少张票？", ["五张", "四张", "三张", "七张"]], [57, "为什么有些父母觉得第二天的安排更好？", ["每人可以多领一张票", "第二天有更多新书", "票可以带回家使用", "他们下午有其他安排"]], [58, "下一次活动有什么变化？", ["换书不需要使用票", "下午不再开放", "每人可以分别领两次票", "票可以在不同时间自由使用"]], [59, "文章想说明什么？", ["同样的数量一定带来相同的效果", "使用时间会影响方案的价值", "票发得越多，活动越好", "上午的活动总比下午受欢迎"]]], "order": false}, {"section": "read", "body": "有家宠物救助站在墙上贴了一张纸，请来访者观察一只刚到站的小狗。第一周，很多人记录了同一件事：只要有陌生人接近，那只狗就会把头转开。有人以为它性格冷淡，不愿与人相处。负责训练的志愿者却注意到，它对送食物的人也有同样的反应，而且常常把身体缩起来。\n\n志愿者没有催着它跟人玩，而是让照顾它的人穿同样颜色的工作服，每天在固定时间把食物放到同一个位置，然后坐远一点。几天后，小狗开始从桌子下面走出来，但还是要等人转过身才吃。过了两周，它既能当着志愿者的面吃，也会在安静的时候主动靠近。\n\n来访者再次见到小狗时觉得格外惊讶。志愿者说，小狗的变化说明，当我们把表情、声音和行为放在一起观察，就可能发现先前没有注意到的线索。", "qs": [[60, "小狗刚到救助站时，陌生人一靠近会怎样？", ["把头转开", "主动靠近", "对着门大叫", "马上吃东西"]], [61, "志愿者照顾小狗时，采取了什么办法？", ["请陌生人轮流抱它", "在固定时间和地点放食物", "每隔一天换工作服的颜色", "不断改变喂食地点"]], [62, "小狗两周后有什么变化？", ["只愿在桌子下面吃", "安静时会主动靠近人", "拒绝接受陌生食物", "一看见工作服就退后"]], [63, "这篇文章最适合用哪个标题？", ["救助站如何安排参观", "宠物食品价格的变化", "从多种信号理解动物", "怎样给狗挑选工作服"]]], "order": false}, {"section": "read", "body": "有位老师发现，学生们背成语时，很喜欢把四个字逐个翻译。他曾让学生解释“朝三暮四”，结果有人把它解释成早上三点、晚上四点。还有人知道古代寓言的情节，却在作文中用它夸同学善于改变表达方式。两个错误看上去不一样，其实都说明学生没有把成语放进合适的语境。\n\n老师后来换了练习方式。他把成语的故事和两三个现代句子放在一起，让大家比较其中的说话人是在称赞、批评，还是单纯叙述。学生们发现，现代汉语里说某人朝三暮四，常带有批评意味，批评的是他的想法或做法经常变动。学完以后，老师又请学生写一句自己的例句，并解释换一个语境后，这个成语还合不合适。\n\n一个学生后来在反思里写道：“以前我查到一个单词的解释就觉得学会了。现在我还要知道它适合在什么情况下说。”", "qs": [[64, "文中第二种错误是什么？", ["把故事中的猴子写成了小狗", "完全没看懂成语故事", "把“朝三暮四”用来夸人", "把成语理解为两个钟点"]], [65, "老师改用什么方法教成语？", ["让学生找出词典里的古字", "只讲故事而不使用例句", "要求学生把每个字多写几遍", "把寓言和现代语境放在一起比较"]], [66, "现在称某人“朝三暮四”，往往表示什么？", ["称赞他很会沟通", "批评他经常改主意", "说明他喜欢传统故事", "表示他早晚工作很忙"]], [67, "最后一段说明学生认识到了什么？", ["只用四字词才能写好作文", "所有词都应该按字面理解", "学词还要了解适用的场合", "词典里的解释没有任何用处"]]], "order": false}, {"section": "read", "body": "有的家庭为了减少浪费，买菜前会检查冰箱，把马上要坏的东西排在本周菜单的前面。小赵家以前每周也列清单，但那份清单几乎总是照抄上一周，所以新买的蔬菜常常把旧菜挡住。只要看不见旧菜，全家人就以为家里没有，第二天又买一份。\n\n后来小赵把冰箱分成两个区，一个放需要先吃的食材，一个放可以多存几天的食材。他还每周和家人一起讨论菜单，根据现有材料安排需要补买的东西。有一回，孩子想换一道菜，他没有直接反对，而是请孩子先看看哪些菜放不了多久。孩子最后选了一道既喜欢、又能用掉旧菜的菜。一个月下来，家里扔掉的食物变少了，买菜花的钱也下降了。", "qs": [[68, "以前小赵家为什么会重复买菜？", ["每次只买很少的菜", "买菜清单经常丢失", "旧菜被挡住，家人以为没有", "家人不愿吃冰箱里的东西"]], [69, "小赵把冰箱分区的依据是什么？", ["谁喜欢吃这些菜", "蔬菜的价格高低", "食材应该先吃还是可以多放几天", "食材的大小和重量"]], [70, "调整之后，小赵家有哪些变化？", ["孩子不再参与选菜", "一家人只在外面吃饭", "食物浪费和买菜开支都减少了", "每周都要买更多蔬菜"]]], "order": false}], key={"1": "D", "2": "A", "3": "C", "4": "C", "5": "A", "6": "B", "7": "A", "8": "D", "9": "C", "10": "C", "11": "C", "12": "A", "13": "C", "14": "D", "15": "A", "16": "B", "17": "B", "18": "D", "19": "D", "20": "A", "21": "B", "22": "C", "23": "A", "24": "A", "25": "D", "26": "C", "27": "B", "28": "B", "29": "D", "30": "B", "31": "A", "32": "C", "33": "D", "34": "D", "35": "B", "36": "C", "37": "D", "38": "A", "39": "C", "40": "A", "41": "D", "42": "A", "43": "C", "44": "A", "45": "C", "46": "B", "47": "D", "48": "A", "49": "C", "50": "E", "51": "B", "52": "A", "53": "D", "54": "E", "55": "C", "56": "B", "57": "D", "58": "D", "59": "B", "60": "A", "61": "B", "62": "B", "63": "C", "64": "C", "65": "D", "66": "B", "67": "C", "68": "C", "69": "C", "70": "C"};
+const $=id=>document.getElementById(id);
+const letters='ABCDE';
+const responses={};
+const listening=groups.filter(g=>g.section==='listen');
+let submitted=false, start=0, groupIndex=0, queue=[], speechToken=0, active=false, paused=false, waitTimer=0, waitUntil=0, remainingWait=0;
+const synth=window.speechSynthesis;
+function element(tag,content,cls){const e=document.createElement(tag);if(content)e.textContent=content;if(cls)e.className=cls;return e;}
+function chinese(e){e.lang='zh-CN';return e;}
+function show(tab){
+ for(const id of ['listen','read']){
+  $(id).hidden=id!==tab;
+  $('show-'+id).setAttribute('aria-selected',String(id===tab));
+ }
+ window.scrollTo(0,0);
+}
+$('show-listen').onclick=()=>show('listen');
+$('show-read').onclick=()=>show('read');
+function begin(){if(!start)start=Date.now();}
+function progress(){$('progress').textContent=Object.keys(responses).length+' / 70';}
+function setAnswer(n,v){begin();if(v)responses[n]=v;else delete responses[n];progress();}
+const sections={
+  listen1:['第一部分  第1—19题','请听对话和问题，选择正确答案。'],
+  listen2:['第二部分  第20—35题','请听短文和问题，选择正确答案。'],
+  fill:['第一部分  第36—45题','请选择最合适的选项填空。'],
+  order:['第二部分  第46—55题','请将每组五个段落排成一篇完整的短文，每个选项用一次。'],
+  read:['第三部分  第56—70题','请阅读短文，选择正确答案。']
+};
+let previous='';
+for(const g of groups){
+ const first=g.qs[0][0],last=g.qs.at(-1)[0];
+ const section=g.section==='listen'?(first<20?'listen1':'listen2'):g.section;
+ const parent=$(g.section==='listen'?'listen-content':'read-content');
+ if(section!==previous){
+  parent.append(chinese(element('h3',sections[section][0])),chinese(element('p',sections[section][1])));
+  previous=section;
+ }
+ const box=chinese(element('article','','group'));box.id='group-'+first;
+ if(last!==first)box.append(element('h3',first+'—'+last+'题'));
+ if(g.section!=='listen'){
+  const passage=g.order?g.body.map((p,i)=>letters[i]+'  '+p).join('\n\n'):g.body;
+  box.append(element('div',passage,'passage'));
+ }
+ if(g.order){
+  const row=element('div','','orderbox');
+  for(const [n] of g.qs){
+   const label=element('label',n+'．');const select=element('select');
+   select.id='q'+n;select.setAttribute('aria-label','第'+n+'题');
+   for(const v of ['','A','B','C','D','E']){const opt=element('option',v||'—');opt.value=v;select.append(opt);}
+   select.onchange=()=>setAnswer(n,select.value);
+   label.append(select);row.append(label);
+  }
+  box.append(row);
+ }else{
+  for(const [n,prompt,opts] of g.qs){
+   const field=element('fieldset');field.id='q'+n;
+   field.append(element('legend',n+'．'+(g.section==='listen'?'':prompt)));
+   const choices=element('div','','choices');
+   opts.forEach((option,i)=>{
+    const label=element('label','','option');const input=element('input');
+    input.type='radio';input.name='q'+n;input.value=letters[i];
+    input.onchange=()=>setAnswer(n,input.value);
+    label.append(input,element('span',letters[i]+'  '+option));choices.append(label);
+   });
+   field.append(choices);box.append(field);
+  }
+ }
+ parent.append(box);
+}
+function voice(){const voices=synth?.getVoices()||[];return voices.find(v=>/^zh[-_]CN$/i.test(v.lang))||voices.find(v=>/^cmn/i.test(v.lang))||voices.find(v=>/^zh[-_]SG$/i.test(v.lang));}
+function status(msg){$('audio-status').textContent=msg;}
+function controls(){
+ $('play').disabled=active||submitted||groupIndex>=listening.length;
+ $('pause').disabled=!active||submitted;
+ $('pause').textContent=paused?'Tiếp tục':'Tạm dừng';
+ $('test').disabled=active||submitted;
+}
+function stop(){speechToken++;active=false;paused=false;clearTimeout(waitTimer);remainingWait=0;waitUntil=0;synth?.cancel();document.querySelector('.active')?.classList.remove('active');controls();}
+function utter(text,done){
+ const token=speechToken;
+ const utterance=new SpeechSynthesisUtterance(text);
+ utterance.lang='zh-CN';utterance.voice=voice();utterance.rate=.9;
+ utterance.pitch=text.startsWith('男：')?.82:text.startsWith('女：')?1.15:1;
+ utterance.text=text.replace(/^[男女]：/,'');
+ utterance.onend=()=>{if(token===speechToken)done();};
+ utterance.onerror=()=>{if(token!==speechToken)return;if(active){groupIndex=Math.max(0,groupIndex-1);queue=[];}stop();status('Thiết bị không phát được giọng tiếng Trung. Hãy thử giọng lại sau khi kiểm tra cài đặt và kết nối.');};
+ synth.speak(utterance);
+}
+$('test').onclick=()=>{
+ if(!voice()){status('Chưa tìm thấy giọng tiếng Trung phổ thông trên thiết bị.');return;}
+ speechToken++;synth.cancel();
+ status('Đang thử giọng tiếng Trung…');utter('你好，欢迎参加汉语水平考试。请认真听。',()=>status('Đã phát xong đoạn thử.'));
+};
+function schedule(ms){waitUntil=Date.now()+ms;waitTimer=setTimeout(()=>{waitUntil=0;next();},ms);}
+function next(){
+ if(!active||paused)return;
+ if(queue.length){
+  const item=queue.shift();
+  if(typeof item==='number')schedule(item);else utter(item,next);
+  return;
+ }
+ if(groupIndex>=listening.length){stop();status('Đã phát hết 35 câu nghe.');return;}
+ const g=listening[groupIndex++];
+ const first=g.qs[0][0],last=g.qs.at(-1)[0];
+ document.querySelector('.active')?.classList.remove('active');
+ $('group-'+first).classList.add('active');
+ if(!$('listen').hidden)$('group-'+first).scrollIntoView({block:'start',behavior:'smooth'});
+ status('Đang phát câu '+first+(first===last?'':'–'+last)+' / 35');
+ queue=[first===last?'第'+first+'题。':'第'+first+'到'+last+'题。',...g.body];
+ for(const [n,q] of g.qs)queue.push((first===last?'':'第'+n+'题，')+q,11000);
+ next();
+}
+$('play').onclick=()=>{
+ if(!voice()){status('Chưa tìm thấy giọng tiếng Trung phổ thông. Hãy cài giọng zh-CN rồi thử lại.');return;}
+ speechToken++;synth.cancel();begin();active=true;
+ controls();next();
+};
+$('pause').onclick=()=>{
+ paused=!paused;
+ if(paused){
+  if(waitUntil){remainingWait=Math.max(0,waitUntil-Date.now());clearTimeout(waitTimer);waitUntil=0;}
+  synth.pause();status('Đã tạm dừng bài nghe.');
+ }else{
+  synth.resume();status('Đang phát nhóm câu '+listening[groupIndex-1].qs[0][0]+' / 35');
+  if(remainingWait){schedule(remainingWait);remainingWait=0;}
+ }
+ controls();
+};
+let timer=setInterval(()=>{
+ if(!start||submitted)return;
+ const elapsed=Math.floor((Date.now()-start)/1000);
+ $('clock').textContent=[Math.floor(elapsed/60),elapsed%60].map(n=>String(n).padStart(2,'0')).join(':');
+},250);
+$('submit').onclick=()=>{
+ if(submitted)return;
+ const blank=70-Object.keys(responses).length;
+ if(!confirm(blank?'Còn '+blank+' câu chưa trả lời. Bạn muốn nộp bài?':'Xác nhận nộp bài và chấm điểm?'))return;
+ submitted=true;stop();clearInterval(timer);$('submit').disabled=true;
+ $('student').readOnly=true;
+ status('Bài đã nộp.');
+ let listenScore=0,readScore=0;
+ for(const g of groups){
+  const orderAnswers=[];
+  for(const [n] of g.qs){
+   const answer=key[n],right=responses[n]===answer;
+   if(right){if(n<=35)listenScore++;else readScore++;}
+   const dest=$('q'+n);
+   if(g.order){
+    dest.disabled=true;dest.classList.add(right?'correct':'wrong');
+    orderAnswers.push(n+': '+answer);
+   }else{
+    for(const input of dest.querySelectorAll('input')){
+     input.disabled=true;
+     if(input.value===answer)input.parentNode.classList.add('correct');
+     else if(input.checked)input.parentNode.classList.add('wrong');
+    }
+    dest.append(element('p',(right?'Đúng':' '+(responses[n]?'Sai':'Bỏ trống'))+' · Đáp án '+answer,'answer'));
+   }
+  }
+  if(g.order)$('group-'+g.qs[0][0]).append(element('p','Đáp án: '+orderAnswers.join(' · '),'answer'));
+ }
+ const score=((listenScore+readScore)*100/70).toLocaleString('vi-VN',{maximumFractionDigits:1});
+ const name=$('student').value.trim();
+ $('result').append(element('h2',(name?name+' · ':'')+score+'/100 điểm'),element('p','Nghe '+listenScore+'/35 · Đọc '+readScore+'/35 · Bỏ trống '+blank+' câu'),element('p','Thời gian làm bài '+$('clock').textContent));
+ $('result').hidden=false;window.scrollTo(0,0);$('result').focus();
+};
+$('reset').onclick=()=>{if(confirm('Bắt đầu bài mới và xóa câu trả lời hiện tại?')){stop();location.reload();}};
+$('print').onclick=()=>window.print();
+window.addEventListener('pagehide',()=>synth?.cancel());
+</script>
+</body>
+</html>
